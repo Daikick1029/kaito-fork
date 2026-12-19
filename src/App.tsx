@@ -2,8 +2,9 @@ import React, { useState } from 'react';
 import KaitoTubeApp from './KaitoTubeApp';
 import KaitoNicoApp from './nico/KaitoNicoApp';
 import IptvApp from './IptvApp';
+import KaitoMusicApp from './gmusic/App';
 
-export type ActiveService = 'kaito-tube' | 'kaito-nico' | 'iptv';
+export type ActiveService = 'kaito-tube' | 'kaito-nico' | 'iptv' | 'kaito-music';
 
 export default function App() {
   const [activeApp, setActiveApp] = useState<ActiveService>('kaito-tube');
@@ -13,6 +14,9 @@ export default function App() {
   }
   if (activeApp === 'iptv') {
     return <IptvApp activeApp={activeApp} onSwitchApp={setActiveApp} />;
+  }
+  if (activeApp === 'kaito-music') {
+    return <KaitoMusicApp activeApp={activeApp} onSwitchApp={setActiveApp} />;
   }
   return <KaitoTubeApp activeApp={activeApp} onSwitchApp={setActiveApp} />;
 }

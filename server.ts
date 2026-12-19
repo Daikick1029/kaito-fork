@@ -1,10 +1,29 @@
 import express from 'express';
+import http from 'http';
 import path from 'path';
 import { createApiApp } from './api-app.js';
+import { createApp as mountGmusicApp } from './gmusic-server.js';
 
 async function startServer() {
   const app = createApiApp();
+  const server = http.createServer(app);
   const PORT = Number(process.env.PORT || 3000);
+
+  // Mount the full original kaito-music (na8526130-cell/g) backend & WebSocket server
+  try {
+    await mountGmusicApp({
+      existingApp: app,
+      server,
+      attachWs: true,
+      skipStatic: true,
+      skipHealth: true,
+    });
+  } catch (err) {
+    console.error('[Server] Failed to mount kaito-music backend:', err);
+  }
+
+  // Serve kaito-music static assets explicitly from public/assets
+  app.use('/assets', express.static(path.resolve(process.cwd(), 'public', 'assets')));
 
   if (process.env.NODE_ENV !== 'production') {
     const { createServer: createViteServer } = await import('vite');
@@ -21,7 +40,7 @@ async function startServer() {
     });
   }
 
-  app.listen(PORT, '0.0.0.0', () => {
+  server.listen(PORT, '0.0.0.0', () => {
     console.log(`Server listening on http://0.0.0.0:${PORT}`);
   });
 }

@@ -1,0 +1,369 @@
+{
+  "oricon:streaming": {
+    "value": [
+      {
+        "id": "bafSniJZQtk",
+        "rank": 1,
+        "title": "ラブリーズン",
+        "artist": "原因は自分にある。",
+        "metric": "再生数：8,897,147回",
+        "thumbnail": "https://yt3.googleusercontent.com/D1zJfREknxR921op4CDIk7mszH_gEfZ2dzO68-Qo79Q3kw4vpN575nNRrA5t65iy_rsuJbC-8Kde5j3hFA=w1200-h1200-l90-rj",
+        "duration": "3:40",
+        "durationSeconds": 220,
+        "rankType": "streaming"
+      },
+      {
+        "id": "Xay0HJ4LsNc",
+        "rank": 2,
+        "title": "しわあわせ",
+        "artist": "Vaundy",
+        "metric": "再生数：7,230,000回",
+        "thumbnail": "https://yt3.googleusercontent.com/pYNfOjHHfaINeMxgblPBaHPqz8GLCuD9mkxpUqfdeDsMj2YUoWDO3oYUggUnayW9V8CY0YWOYWoC6QA=w1200-h1200-l90-rj",
+        "duration": "4:39",
+        "durationSeconds": 279,
+        "rankType": "streaming"
+      },
+      {
+        "id": "mGFi9UnCjCE",
+        "rank": 3,
+        "title": "Yes! 東京",
+        "artist": "超特急 / M!LK / 原因は自分にある。",
+        "metric": "再生数：6,850,000回",
+        "thumbnail": "https://yt3.googleusercontent.com/pi5QDwxz6w2nNShQqq_Hfgz17GISa97pP7pNbc7EwjBbkD1SF4L3uaHfarQT--6nnqPO0LmumW1YuBv0=w1200-h1200-l90-rj",
+        "duration": "3:41",
+        "durationSeconds": 221,
+        "rankType": "streaming"
+      },
+      {
+        "id": "fE6_K8o0jhI",
+        "rank": 4,
+        "title": "ザッツ!超常",
+        "artist": "M!LK",
+        "metric": "再生数：6,120,000回",
+        "thumbnail": "https://yt3.googleusercontent.com/gQi4ySlHLsGn2GiikxdWUyjxcLPTBP052vcGBgEpGE7zHuh_NsVn6OTeq_6xPdoKXn2u07-ythg4fvqn=w1200-h1200-l90-rj",
+        "duration": "3:26",
+        "durationSeconds": 206,
+        "rankType": "streaming"
+      },
+      {
+        "id": "Weq9CFFFVTc",
+        "rank": 5,
+        "title": "結び",
+        "artist": "ヨルシカ",
+        "metric": "再生数：5,940,000回",
+        "thumbnail": "https://yt3.googleusercontent.com/9o_KnQNLQ6LiH_C6fQCE-4MeKIaS8PkoVD1mxQefSKaNz3k98Q2boM6L-vVxP0MqD0XikZ9MW7O2WnrHeQ=w1200-h1200-l90-rj",
+        "duration": "4:11",
+        "durationSeconds": 251,
+        "rankType": "streaming"
+      },
+      {
+        "id": "DO_aopUeFnw",
+        "rank": 6,
+        "title": "ライラック",
+        "artist": "Mrs. GREEN APPLE",
+        "metric": "再生数：5,810,000回",
+        "thumbnail": "https://yt3.googleusercontent.com/zteDC7q8U17XDMYe4iOTQvokxRm_eCoyeZABIS18cx_FzjMG3Ype_Vvjbsj5ko2l8psxLA6GeExUjYU=w1200-h1200-l90-rj",
+        "duration": "4:49",
+        "durationSeconds": 289,
+        "rankType": "streaming"
+      },
+      {
+        "id": "6gMBmZ28Xg4",
+        "rank": 7,
+        "title": "Bling-Bang-Bang-Born",
+        "artist": "Creepy Nuts",
+        "metric": "再生数：5,420,000回",
+        "thumbnail": "https://yt3.googleusercontent.com/8CNikVrcUoyb5r2WuBr3ZDy3XEzfpi9FlR18f8QsXPLePBqGtXKK2SlsATi6XtiwWRPhwS9rtU6OnF7_=w1200-h1200-l90-rj",
+        "duration": "2:50",
+        "durationSeconds": 170,
+        "rankType": "streaming"
+      },
+      {
+        "id": "EjOy4lXtiYE",
+        "rank": 8,
+        "title": "幾億光年",
+        "artist": "Omoinotake",
+        "metric": "再生数：4,910,000回",
+        "thumbnail": "https://yt3.googleusercontent.com/WBRE34k17q7giNh2eC_73sGgcafikOhFoXR1Tuelmrnr7AwlIyMyPf2rOCgY-r2rcK4Ob1QLsOm3Nhg=w1200-h1200-l90-rj",
+        "duration": "4:37",
+        "durationSeconds": 277,
+        "rankType": "streaming"
+      },
+      {
+        "id": "ENQANfv2ANQ",
+        "rank": 9,
+        "title": "怪獣の花唄",
+        "artist": "Vaundy",
+        "metric": "再生数：4,650,000回",
+        "thumbnail": "https://yt3.googleusercontent.com/_W-sX35GDXg-YrXRGC46FuIXW7vQnencdyNkRd2IBSVy2k8gLmTLXNaN0r_aEPaID-5yRaNwMTHqX2qm=w1200-h1200-l90-rj",
+        "duration": "3:45",
+        "durationSeconds": 225,
+        "rankType": "streaming"
+      },
+      {
+        "id": "m9SMT5ipbxk",
+        "rank": 10,
+        "title": "アイドル",
+        "artist": "YOASOBI",
+        "metric": "再生数：4,300,000回",
+        "thumbnail": "https://yt3.googleusercontent.com/AjWNrfzz6BqjRL5diZ-bPxFqGOsNk20xS6jcqoQWpNGWdch404mDWKVBkl4s9n74aLjXJWgldqm3Dc8=w1200-h1200-l90-rj",
+        "duration": "3:34",
+        "durationSeconds": 214,
+        "rankType": "streaming"
+      }
+    ],
+    "createdAt": 1797672863688,
+    "expiresAt": 1797694463688
+  },
+  "search_v6:JP:song:yoasobi アイドル": {
+    "value": {
+      "results": [
+        {
+          "type": "song",
+          "id": "m9SMT5ipbxk",
+          "title": "アイドル",
+          "artist": "YOASOBI",
+          "album": "アイドル",
+          "albumId": "MPREb_6h43ySO9duW",
+          "duration": "3:34",
+          "durationSeconds": 214,
+          "thumbnail": "https://yt3.googleusercontent.com/AjWNrfzz6BqjRL5diZ-bPxFqGOsNk20xS6jcqoQWpNGWdch404mDWKVBkl4s9n74aLjXJWgldqm3Dc8=w1200-h1200-l90-rj"
+        },
+        {
+          "type": "song",
+          "id": "6Vmm-bPdECU",
+          "title": "New me",
+          "artist": "YOASOBI",
+          "album": "New me",
+          "albumId": "MPREb_1ornW1j8V4h",
+          "duration": "3:27",
+          "durationSeconds": 207,
+          "thumbnail": "https://yt3.googleusercontent.com/YNBgaxUbavcs3YN5J463d0Ax9Q0LcF9YQEag8BR0Wstrslbgn_ZhNvzKMK5ZcAIMxtzPzudtFXqkkMKv5g=w1200-h1200-l90-rj"
+        },
+        {
+          "type": "song",
+          "id": "DvAwGsPX-_0",
+          "title": "優しい彗星",
+          "artist": "YOASOBI",
+          "album": "THE BOOK 2",
+          "albumId": "MPREb_oNAdr9eUOfS",
+          "duration": "3:34",
+          "durationSeconds": 214,
+          "thumbnail": "https://yt3.googleusercontent.com/zfVrjY33M4t_F_up2Ufq63mbBqrw-NIRTTChoDs9XHwQLRvP36rR763GweXkgGNQjOVo_QWhbuk2r0uRKQ=w1200-h1200-l90-rj"
+        },
+        {
+          "type": "song",
+          "id": "DFvvfK9WfJM",
+          "title": "PLAYERS",
+          "artist": "YOASOBI",
+          "album": "PLAYERS",
+          "albumId": "MPREb_IRsHXgYMdJq",
+          "duration": "3:22",
+          "durationSeconds": 202,
+          "thumbnail": "https://yt3.googleusercontent.com/UOdMwlmLJEdwpLUNxvocShjVuCdctbLch7NdgPZ-4nI42endmZKzU67rVmuHFWH7qubk5T4_INecLdT47w=w1200-h1200-l90-rj"
+        },
+        {
+          "type": "song",
+          "id": "vzSFyVZVtdY",
+          "title": "Monotone",
+          "artist": "YOASOBI",
+          "album": "Monotone",
+          "albumId": "MPREb_VumGPJHryj0",
+          "duration": "3:31",
+          "durationSeconds": 211,
+          "thumbnail": "https://yt3.googleusercontent.com/AnrP9E8Kf-V9ljVWN-lJgAEPpJQw3Y_UIATsEaDk2ZaUzC4ksXhoVzgK9i3eaHcRlogDnmT-tceyZFg=w1200-h1200-l90-rj"
+        },
+        {
+          "type": "song",
+          "id": "4r6L3FUhbIo",
+          "title": "Monster",
+          "artist": "YOASOBI",
+          "album": "E-SIDE",
+          "albumId": "MPREb_eR4lqlVwrkh",
+          "duration": "3:26",
+          "durationSeconds": 206,
+          "thumbnail": "https://yt3.googleusercontent.com/3Sr4B1QQIT4Qptq9kMR8pHXn2fjkD88uyjzVh6-uHHVqwvPJh7RfYLwOX3K3GPz1Y5NXxdLz68K-LX_V=w1200-h1200-l90-rj"
+        },
+        {
+          "type": "song",
+          "id": "aK0HRzU37js",
+          "title": "Adventure",
+          "artist": "YOASOBI",
+          "album": "Adventure",
+          "albumId": "MPREb_ArOwgr5d06c",
+          "duration": "3:21",
+          "durationSeconds": 201,
+          "thumbnail": "https://yt3.googleusercontent.com/1zOnTNkDxMf2KlTassMoFKKh10qOQ87mmN9XcyzkYh4IU8NpfCNRFzD-UnWBUX1_QIOP4g2aUEfmzGFCNw=w1200-h1200-l90-rj"
+        },
+        {
+          "type": "song",
+          "id": "hZuXYCaVVtI",
+          "title": "Opening (YOASOBI 5th ANNIVERSARY DOME LIVE 2024 “超現実”)",
+          "artist": "YOASOBI",
+          "album": "YOASOBI 5th ANNIVERSARY DOME LIVE 2024 “超現実” at TOKYO DOME",
+          "albumId": "MPREb_H2Xf8NIPLig",
+          "duration": "1:19",
+          "durationSeconds": 79,
+          "thumbnail": "https://yt3.googleusercontent.com/q97eNFDL5R6vwlk7ht_99OvDObqUkKkqyuZ1W69JTB84tXmG-6G6GY_yUBdXBtB0EYB7iiD508REmDAZ=w1200-h1200-l90-rj"
+        },
+        {
+          "type": "song",
+          "id": "Jf23WOOgTT0",
+          "title": "三原色 (YOASOBI 5th ANNIVERSARY DOME LIVE 2024 “超現実”)",
+          "artist": "YOASOBI",
+          "album": "YOASOBI 5th ANNIVERSARY DOME LIVE 2024 “超現実” at TOKYO DOME",
+          "albumId": "MPREb_H2Xf8NIPLig",
+          "duration": "4:30",
+          "durationSeconds": 270,
+          "thumbnail": "https://yt3.googleusercontent.com/q97eNFDL5R6vwlk7ht_99OvDObqUkKkqyuZ1W69JTB84tXmG-6G6GY_yUBdXBtB0EYB7iiD508REmDAZ=w1200-h1200-l90-rj"
+        },
+        {
+          "type": "song",
+          "id": "MDd3VNKdShk",
+          "title": "ツバメ (YOASOBI 5th ANNIVERSARY DOME LIVE 2024 “超現実”)",
+          "artist": "YOASOBI",
+          "album": "YOASOBI 5th ANNIVERSARY DOME LIVE 2024 “超現実” at TOKYO DOME",
+          "albumId": "MPREb_H2Xf8NIPLig",
+          "duration": "3:41",
+          "durationSeconds": 221,
+          "thumbnail": "https://yt3.googleusercontent.com/q97eNFDL5R6vwlk7ht_99OvDObqUkKkqyuZ1W69JTB84tXmG-6G6GY_yUBdXBtB0EYB7iiD508REmDAZ=w1200-h1200-l90-rj"
+        },
+        {
+          "type": "song",
+          "id": "WTx1Kduyx6I",
+          "title": "Idol (From \"Oshi No Ko\") (Cover Español)",
+          "artist": "Miree",
+          "album": "Idol (From \"Oshi No Ko\") (Cover Español)",
+          "albumId": "MPREb_hFKgOa2r1CP",
+          "duration": "3:34",
+          "durationSeconds": 214,
+          "thumbnail": "https://yt3.googleusercontent.com/XCU-lxjBrB8pEnhDX3hW0wrhcT6qFDfPARq8yt9C8vg2M_uB4vF5pmk9u0m2ZZb9AFxY_r3BcrqTXk1N=w1200-h1200-l90-rj"
+        },
+        {
+          "type": "song",
+          "id": "_6mv2au-Wlo",
+          "title": "Watch me! (English Version)",
+          "artist": "YOASOBI",
+          "album": "Watch me! (English Version)",
+          "albumId": "MPREb_gKtJa55T30K",
+          "duration": "3:07",
+          "durationSeconds": 187,
+          "thumbnail": "https://yt3.googleusercontent.com/Lm2ouog1m24qcuvBzescJd-tD1rsgYwcOQmHRD7GRUlnM9dxLxjtP3ErMpTJnQ0b1vbqnYguIGep91eseA=w1200-h1200-l90-rj"
+        },
+        {
+          "type": "song",
+          "id": "nGcP2Szd_gg",
+          "title": "Bのリベンジ",
+          "artist": "B小町 ルビー（CV：伊駒ゆりえ） 、 有馬かな（CV：潘めぐみ） 、 MEMちょ（CV：大久保瑠美）",
+          "album": "TVアニメ「【推しの子】」キャラクターソングCD Vol.5",
+          "albumId": "MPREb_Je2WGv2sX0a",
+          "duration": "3:02",
+          "durationSeconds": 182,
+          "thumbnail": "https://yt3.googleusercontent.com/FST4LhMVzDW4TvxEuCF9GOdx_7kca8rlSapzrF5g8GAXwjcE--ntoF4TMcPAO-SxSnrEYzJZXxiFoZGHPA=w1200-h1200-l90-rj"
+        },
+        {
+          "type": "song",
+          "id": "pDeKI9afXX0",
+          "title": "アイドル (From \"推しの子\")（feat. Jonatan King）",
+          "artist": "Akano",
+          "album": "アイドル (From \"推しの子\")",
+          "albumId": "MPREb_shTRnrx0Jyp",
+          "duration": "1:31",
+          "durationSeconds": 91,
+          "thumbnail": "https://yt3.googleusercontent.com/4FHkiUme82fT3wLVmbbyE1JQW6g7LuXhUzurDUcEc6pNqc467QDIRMU7CZeknsxDpHC7O2vV_M8Jf2k=w1200-h1200-l90-rj"
+        },
+        {
+          "type": "song",
+          "id": "QgxYScXawEE",
+          "title": "POP IN 2",
+          "artist": "B小町 ルビー（CV：伊駒ゆりえ） 、 有馬かな（CV：潘めぐみ） 、 MEMちょ（CV：大久保瑠美）",
+          "album": "TVアニメ「【推しの子】」キャラクターソングCD Vol.4",
+          "albumId": "MPREb_HGQ1glGYM3f",
+          "duration": "4:28",
+          "durationSeconds": 268,
+          "thumbnail": "https://yt3.googleusercontent.com/Pjnn2q13DTPmqEM1lbsTKO1lgLivUQrULQ5Wkt_E1HE3GokMQe32jFlMsz8Ozp0R1mUsz-GuPkr2lOY=w1200-h1200-l90-rj"
+        },
+        {
+          "type": "song",
+          "id": "yapmKw8tu6U",
+          "title": "祝福 (YOASOBI 5th ANNIVERSARY DOME LIVE 2024 “超現実”)",
+          "artist": "YOASOBI",
+          "album": "YOASOBI 5th ANNIVERSARY DOME LIVE 2024 “超現実” at TOKYO DOME",
+          "albumId": "MPREb_H2Xf8NIPLig",
+          "duration": "3:30",
+          "durationSeconds": 210,
+          "thumbnail": "https://yt3.googleusercontent.com/q97eNFDL5R6vwlk7ht_99OvDObqUkKkqyuZ1W69JTB84tXmG-6G6GY_yUBdXBtB0EYB7iiD508REmDAZ=w1200-h1200-l90-rj"
+        },
+        {
+          "type": "song",
+          "id": "SqcllMO2c2w",
+          "title": "怪物 (YOASOBI 5th ANNIVERSARY DOME LIVE 2024 “超現実”)",
+          "artist": "YOASOBI",
+          "album": "YOASOBI 5th ANNIVERSARY DOME LIVE 2024 “超現実” at TOKYO DOME",
+          "albumId": "MPREb_H2Xf8NIPLig",
+          "duration": "4:45",
+          "durationSeconds": 285,
+          "thumbnail": "https://yt3.googleusercontent.com/q97eNFDL5R6vwlk7ht_99OvDObqUkKkqyuZ1W69JTB84tXmG-6G6GY_yUBdXBtB0EYB7iiD508REmDAZ=w1200-h1200-l90-rj"
+        },
+        {
+          "type": "song",
+          "id": "tDvDhuZoM0k",
+          "title": "アドベンチャー (YOASOBI 5th ANNIVERSARY DOME LIVE 2024 “超現実”)",
+          "artist": "YOASOBI",
+          "album": "YOASOBI 5th ANNIVERSARY DOME LIVE 2024 “超現実” at TOKYO DOME",
+          "albumId": "MPREb_H2Xf8NIPLig",
+          "duration": "4:25",
+          "durationSeconds": 265,
+          "thumbnail": "https://yt3.googleusercontent.com/q97eNFDL5R6vwlk7ht_99OvDObqUkKkqyuZ1W69JTB84tXmG-6G6GY_yUBdXBtB0EYB7iiD508REmDAZ=w1200-h1200-l90-rj"
+        },
+        {
+          "type": "song",
+          "id": "OkIwYahTu28",
+          "title": "群青 (YOASOBI 5th ANNIVERSARY DOME LIVE 2024 “超現実”)",
+          "artist": "YOASOBI",
+          "album": "YOASOBI 5th ANNIVERSARY DOME LIVE 2024 “超現実” at TOKYO DOME",
+          "albumId": "MPREb_H2Xf8NIPLig",
+          "duration": "5:00",
+          "durationSeconds": 300,
+          "thumbnail": "https://yt3.googleusercontent.com/q97eNFDL5R6vwlk7ht_99OvDObqUkKkqyuZ1W69JTB84tXmG-6G6GY_yUBdXBtB0EYB7iiD508REmDAZ=w1200-h1200-l90-rj"
+        },
+        {
+          "type": "song",
+          "id": "mzVhVsrWuD4",
+          "title": "RGB",
+          "artist": "YOASOBI",
+          "album": "E-SIDE",
+          "albumId": "MPREb_eR4lqlVwrkh",
+          "duration": "3:40",
+          "durationSeconds": 220,
+          "thumbnail": "https://yt3.googleusercontent.com/3Sr4B1QQIT4Qptq9kMR8pHXn2fjkD88uyjzVh6-uHHVqwvPJh7RfYLwOX3K3GPz1Y5NXxdLz68K-LX_V=w1200-h1200-l90-rj"
+        }
+      ],
+      "type": "song",
+      "originalQuery": "YOASOBI アイドル",
+      "effectiveQuery": "YOASOBI アイドル",
+      "matchedAlias": "アイドル",
+      "region": "JP"
+    },
+    "createdAt": 1797672864204,
+    "expiresAt": 1797694464204
+  },
+  "suggest_ja_v1:yoasobi": {
+    "value": {
+      "suggestions": [
+        "yoasobi",
+        "yoasobi 夜に駆ける",
+        "yoasobi たぶん",
+        "yoasobi idol",
+        "yoasobi 群青",
+        "yoasobi live",
+        "夜に駆ける",
+        "たぶん",
+        "アイドル",
+        "群青"
+      ]
+    },
+    "createdAt": 1797672864264,
+    "expiresAt": 1797694464264
+  }
+}

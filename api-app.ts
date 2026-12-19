@@ -584,7 +584,18 @@ export function createApiApp(): express.Express {
   app.all('/api/:action', (req, res, next) => {
     const action = req.params.action;
     // Reserved internal endpoints
-    if (action === 'video' || action === 'nico' || action === 'dl' || action === 'download' || action === 'freemake' || action === 'subtitles') {
+    if (
+      action === 'video' ||
+      action === 'nico' ||
+      action === 'dl' ||
+      action === 'download' ||
+      action === 'freemake' ||
+      action === 'subtitles' ||
+      action === 'site-settings' ||
+      action === 'stats' ||
+      action === 'shared-offline' ||
+      action === 'track-offsets'
+    ) {
       return next();
     }
     return handleApiAction(action, req, res);

@@ -1339,6 +1339,295 @@ function handleNicoDic_(word) {
   }
 }
 
+/* ---------- Kaito Music (YouTube Music REST + Charts + LRCLIB) ---------- */
+
+function gmusicText_(node) {
+  if (!node) return '';
+  if (typeof node === 'string') return node;
+  if (typeof node.simpleText === 'string') return node.simpleText;
+  if (Array.isArray(node.runs)) {
+    var out = '';
+    for (var i = 0; i < node.runs.length; i++) out += (node.runs[i] && node.runs[i].text) ? node.runs[i].text : '';
+    return out;
+  }
+  return '';
+}
+
+function gmusicUpgradeThumb_(rawUrl) {
+  var url = String(rawUrl || '').trim();
+  if (!url) return '';
+  if (/https?:\/\/(?:i\d*|img)\.ytimg\.com\/vi(?:_webp)?\/([A-Za-z0-9_-]{11})\//i.test(url)) {
+    return url.replace(/\/vi(?:_webp)?\/([A-Za-z0-9_-]{11})\/[^/?#]+/i, '/vi/$1/hqdefault.jpg');
+  }
+  if (/(?:googleusercontent\.com|ggpht\.com)\//i.test(url)) {
+    if (/=w\d+-h\d+[^/?&]*/i.test(url)) return url.replace(/=w\d+-h\d+[^/?&]*/i, '=w544-h544-l90-rj');
+    if (/=s\d+[^/?&]*/i.test(url)) return url.replace(/=s\d+([^/?&]*)/i, '=s544$1');
+  }
+  return url;
+}
+
+function gmusicPickThumb_(thumbObj) {
+  var list = (thumbObj && thumbObj.musicThumbnailRenderer && thumbObj.musicThumbnailRenderer.thumbnail && thumbObj.musicThumbnailRenderer.thumbnail.thumbnails) ||
+    (thumbObj && thumbObj.thumbnails) ||
+    (Array.isArray(thumbObj) ? thumbObj : []);
+  if (!Array.isArray(list) || !list.length) return '';
+  var best = list[list.length - 1];
+  var maxW = Number((best && best.width) || 0);
+  for (var i = 0; i < list.length; i++) {
+    var w = Number((list[i] && list[i].width) || 0);
+    if (w > maxW) { maxW = w; best = list[i]; }
+  }
+  return gmusicUpgradeThumb_((best && best.url) || (list[0] && list[0].url) || '');
+}
+
+function gmusicParseDurSec_(txt) {
+  if (!txt) return 0;
+  var p = String(txt).trim().split(':');
+  if (p.length === 2) return (parseInt(p[0], 10) || 0) * 60 + (parseInt(p[1], 10) || 0);
+  if (p.length === 3) return (parseInt(p[0], 10) || 0) * 3600 + (parseInt(p[1], 10) || 0) * 60 + (parseInt(p[2], 10) || 0);
+  return 0;
+}
+
+function handleGmusicSearch_(query) {
+  var q = String(query.q || '').trim();
+  var type = String(query.type || 'song').toLowerCase() === 'video' ? 'video' : 'song';
+  var gl = String(query.gl || 'JP').toUpperCase() === 'US' ? 'US' : 'JP';
+  if (!q) return jsonRes_(200, { ok: true, items: [] });
+
+  var cacheKey = 'gm_s_' + hashKey_(type + '|' + gl + '|' + q.toLowerCase());
+  var cached = cacheGetChunked_(cacheKey);
+  if (cached) return jsonRes_(200, JSON.parse(cached));
+
+  var params = type === 'video' ? 'EgWKAQIQAWoKEAMQBBAJEAoQBQ==' : 'EgWKAQIIAWoKEAMQBBAJEAoQBQ==';
+  var resp = UrlFetchApp.fetch('https://music.youtube.com/youtubei/v1/search?prettyPrint=false', {
+    method: 'post',
+    contentType: 'application/json',
+    headers: { 'User-Agent': NICO_UA, 'Origin': 'https://music.youtube.com', 'Referer': 'https://music.youtube.com/' },
+    payload: JSON.stringify({
+      context: { client: { clientName: 'WEB_REMIX', clientVersion: '1.20250101.01.00', hl: gl === 'JP' ? 'ja' : 'en', gl: gl } },
+      query: q,
+      params: params
+    }),
+    muteHttpExceptions: true
+  });
+  if (resp.getResponseCode() !== 200) return jsonRes_(502, { ok: false, error: '音楽検索に失敗しました' });
+  var data = JSON.parse(resp.getContentText('UTF-8'));
+  var tabs = (data && data.contents && data.contents.tabbedSearchResultsRenderer && data.contents.tabbedSearchResultsRenderer.tabs) || [];
+  var sections = (tabs[0] && tabs[0].tabRenderer && tabs[0].tabRenderer.content && tabs[0].tabRenderer.content.sectionListRenderer && tabs[0].tabRenderer.content.sectionListRenderer.contents) || [];
+  var items = [];
+  var seen = {};
+  for (var i = 0; i < sections.length; i++) {
+    var sec = sections[i];
+    var list = (sec && sec.musicShelfRenderer && sec.musicShelfRenderer.contents) || (sec && sec.musicCardShelfRenderer && sec.musicCardShelfRenderer.contents) || [];
+    for (var j = 0; j < list.length; j++) {
+      var r = list[j] && list[j].musicResponsiveListItemRenderer;
+      if (!r) continue;
+      var vid = (r.playlistItemData && r.playlistItemData.videoId) || (r.navigationEndpoint && r.navigationEndpoint.watchEndpoint && r.navigationEndpoint.watchEndpoint.videoId) || '';
+      if (!vid || seen[vid] || !/^[A-Za-z0-9_-]{6,20}$/.test(vid)) continue;
+      seen[vid] = true;
+      var flex = Array.isArray(r.flexColumns) ? r.flexColumns : [];
+      var title = gmusicText_(flex[0] && flex[0].musicResponsiveListItemFlexColumnRenderer && flex[0].musicResponsiveListItemFlexColumnRenderer.text) || vid;
+      var runs = (flex[1] && flex[1].musicResponsiveListItemFlexColumnRenderer && flex[1].musicResponsiveListItemFlexColumnRenderer.text && flex[1].musicResponsiveListItemFlexColumnRenderer.text.runs) || [];
+      var tokens = [];
+      for (var k = 0; k < runs.length; k++) {
+        var tk = String((runs[k] && runs[k].text) || '').trim();
+        if (!tk || tk === '•' || tk === '·' || /^(曲|ビデオ|動画|song|songs|video|videos|ライブ|live)$/i.test(tk)) continue;
+        tokens.push(tk);
+      }
+      var dur = gmusicText_(r.fixedColumns && r.fixedColumns[0] && r.fixedColumns[0].musicResponsiveListItemFixedColumnRenderer && r.fixedColumns[0].musicResponsiveListItemFixedColumnRenderer.text);
+      if (!/^\d{1,2}:\d{2}(:\d{2})?$/.test(dur)) {
+        dur = (tokens.length > 0 && /^\d{1,2}:\d{2}(:\d{2})?$/.test(tokens[tokens.length - 1])) ? tokens.pop() : '';
+      }
+      items.push({
+        id: vid,
+        title: title,
+        artist: tokens[0] || 'Unknown Artist',
+        album: (tokens.length >= 2 && !/^\d/.test(tokens[1])) ? tokens[1] : '',
+        duration: dur,
+        durationSec: gmusicParseDurSec_(dur),
+        thumbnail: gmusicPickThumb_(r.thumbnail) || ('https://i.ytimg.com/vi/' + vid + '/hqdefault.jpg')
+      });
+    }
+  }
+  var outObj = { ok: true, items: items };
+  cachePutChunked_(cacheKey, JSON.stringify(outObj), 600);
+  return jsonRes_(200, outObj);
+}
+
+function handleGmusicSuggestions_(query) {
+  var q = String(query.q || '').trim();
+  if (!q) return jsonRes_(200, { ok: true, suggestions: [] });
+  var cacheKey = 'gm_sg_' + hashKey_(q.toLowerCase());
+  var cached = CacheService.getScriptCache().get(cacheKey);
+  if (cached) return jsonRes_(200, JSON.parse(cached));
+  var resp = UrlFetchApp.fetch('https://music.youtube.com/youtubei/v1/music/get_search_suggestions?prettyPrint=false', {
+    method: 'post',
+    contentType: 'application/json',
+    headers: { 'User-Agent': NICO_UA, 'Origin': 'https://music.youtube.com' },
+    payload: JSON.stringify({
+      context: { client: { clientName: 'WEB_REMIX', clientVersion: '1.20250101.01.00', hl: 'ja', gl: 'JP' } },
+      input: q
+    }),
+    muteHttpExceptions: true
+  });
+  var suggestions = [];
+  if (resp.getResponseCode() === 200) {
+    var data = JSON.parse(resp.getContentText('UTF-8'));
+    var contents = (data && data.contents) || [];
+    for (var i = 0; i < contents.length; i++) {
+      var list = (contents[i] && contents[i].searchSuggestionsSectionRenderer && contents[i].searchSuggestionsSectionRenderer.contents) || [];
+      for (var j = 0; j < list.length; j++) {
+        var txt = gmusicText_(list[j] && list[j].searchSuggestionRenderer && list[j].searchSuggestionRenderer.suggestion);
+        if (txt && suggestions.indexOf(txt) === -1) suggestions.push(txt);
+      }
+    }
+  }
+  var outObj = { ok: true, suggestions: suggestions.slice(0, 8) };
+  try { CacheService.getScriptCache().put(cacheKey, JSON.stringify(outObj), 600); } catch (e) {}
+  return jsonRes_(200, outObj);
+}
+
+function handleGmusicRelated_(query) {
+  var id = String(query.id || '').trim();
+  if (!/^[A-Za-z0-9_-]{6,20}$/.test(id)) return jsonRes_(200, { ok: true, items: [] });
+  var cacheKey = 'gm_rel_' + id;
+  var cached = cacheGetChunked_(cacheKey);
+  if (cached) return jsonRes_(200, JSON.parse(cached));
+
+  var resp = UrlFetchApp.fetch('https://music.youtube.com/youtubei/v1/next?prettyPrint=false', {
+    method: 'post',
+    contentType: 'application/json',
+    headers: { 'User-Agent': NICO_UA, 'Origin': 'https://music.youtube.com' },
+    payload: JSON.stringify({
+      context: { client: { clientName: 'WEB_REMIX', clientVersion: '1.20250101.01.00', hl: 'ja', gl: 'JP' } },
+      videoId: id,
+      playlistId: 'RDAMVM' + id,
+      isAudioOnly: true
+    }),
+    muteHttpExceptions: true
+  });
+  var items = [];
+  if (resp.getResponseCode() === 200) {
+    var data = JSON.parse(resp.getContentText('UTF-8'));
+    var contents = (data && data.contents && data.contents.singleColumnMusicWatchNextResultsRenderer &&
+      data.contents.singleColumnMusicWatchNextResultsRenderer.tabbedRenderer &&
+      data.contents.singleColumnMusicWatchNextResultsRenderer.tabbedRenderer.watchNextTabbedResultsRenderer &&
+      data.contents.singleColumnMusicWatchNextResultsRenderer.tabbedRenderer.watchNextTabbedResultsRenderer.tabs &&
+      data.contents.singleColumnMusicWatchNextResultsRenderer.tabbedRenderer.watchNextTabbedResultsRenderer.tabs[0] &&
+      data.contents.singleColumnMusicWatchNextResultsRenderer.tabbedRenderer.watchNextTabbedResultsRenderer.tabs[0].tabRenderer &&
+      data.contents.singleColumnMusicWatchNextResultsRenderer.tabbedRenderer.watchNextTabbedResultsRenderer.tabs[0].tabRenderer.content &&
+      data.contents.singleColumnMusicWatchNextResultsRenderer.tabbedRenderer.watchNextTabbedResultsRenderer.tabs[0].tabRenderer.content.musicQueueRenderer &&
+      data.contents.singleColumnMusicWatchNextResultsRenderer.tabbedRenderer.watchNextTabbedResultsRenderer.tabs[0].tabRenderer.content.musicQueueRenderer.content &&
+      data.contents.singleColumnMusicWatchNextResultsRenderer.tabbedRenderer.watchNextTabbedResultsRenderer.tabs[0].tabRenderer.content.musicQueueRenderer.content.playlistPanelRenderer &&
+      data.contents.singleColumnMusicWatchNextResultsRenderer.tabbedRenderer.watchNextTabbedResultsRenderer.tabs[0].tabRenderer.content.musicQueueRenderer.content.playlistPanelRenderer.contents) || [];
+    var seen = {};
+    seen[id] = true;
+    for (var i = 0; i < contents.length; i++) {
+      var pr = contents[i] && contents[i].playlistPanelVideoRenderer;
+      var vid = pr && pr.videoId;
+      if (!vid || seen[vid]) continue;
+      seen[vid] = true;
+      var dur = gmusicText_(pr.lengthText);
+      var byRuns = (pr.shortBylineText && pr.shortBylineText.runs) || [];
+      items.push({
+        id: vid,
+        title: gmusicText_(pr.title) || vid,
+        artist: (byRuns[0] && byRuns[0].text) || 'Unknown Artist',
+        album: '',
+        duration: dur,
+        durationSec: gmusicParseDurSec_(dur),
+        thumbnail: gmusicPickThumb_(pr.thumbnail) || ('https://i.ytimg.com/vi/' + vid + '/hqdefault.jpg')
+      });
+      if (items.length >= 20) break;
+    }
+  }
+  var outObj = { ok: true, items: items };
+  cachePutChunked_(cacheKey, JSON.stringify(outObj), 900);
+  return jsonRes_(200, outObj);
+}
+
+function handleGmusicCharts_(query) {
+  var country = String(query.country || 'jp').toLowerCase() === 'us' ? 'us' : 'jp';
+  var cacheKey = 'gm_ch_' + country;
+  var cached = cacheGetChunked_(cacheKey);
+  if (cached) return jsonRes_(200, JSON.parse(cached));
+
+  var resp = UrlFetchApp.fetch('https://itunes.apple.com/' + country + '/rss/topsongs/limit=30/json', {
+    method: 'get',
+    headers: { 'User-Agent': NICO_UA },
+    muteHttpExceptions: true
+  });
+  if (resp.getResponseCode() !== 200) return jsonRes_(502, { ok: false, error: 'チャート取得に失敗しました' });
+  var data = JSON.parse(resp.getContentText('UTF-8'));
+  var entries = (data && data.feed && Array.isArray(data.feed.entry)) ? data.feed.entry : [];
+  var items = [];
+  for (var i = 0; i < entries.length; i++) {
+    var e = entries[i];
+    var imgs = Array.isArray(e && e['im:image']) ? e['im:image'] : [];
+    var rawArt = String((imgs.length ? imgs[imgs.length - 1].label : '') || '');
+    items.push({
+      rank: i + 1,
+      chartId: String((e && e.id && e.id.attributes && e.id.attributes['im:id']) || i),
+      title: String((e && e['im:name'] && e['im:name'].label) || ''),
+      artist: String((e && e['im:artist'] && e['im:artist'].label) || ''),
+      album: String((e && e['im:collection'] && e['im:collection']['im:name'] && e['im:collection']['im:name'].label) || ''),
+      genre: String((e && e.category && e.category.attributes && e.category.attributes.label) || ''),
+      thumbnail: rawArt.replace(/\/\d+x\d+bb\./, '/400x400bb.')
+    });
+  }
+  var outObj = { ok: true, items: items };
+  cachePutChunked_(cacheKey, JSON.stringify(outObj), 3600);
+  return jsonRes_(200, outObj);
+}
+
+function handleGmusicLyrics_(query) {
+  var title = String(query.title || '').trim();
+  var artist = String(query.artist || '').trim();
+  var duration = Number(query.duration || 0);
+  if (!title) return jsonRes_(200, { ok: true, syncedLyrics: '', plainLyrics: '' });
+
+  var cleanTitle = title.replace(/\s*[\(\[【（](?:official|mv|music video|lyric|audio|feat\.?|ft\.?|cover|live|ver\.?)[^)\]}】）]*[\)\]】）]/gi, '').trim();
+  var cacheKey = 'gm_ly_' + hashKey_(cleanTitle.toLowerCase() + '|' + artist.toLowerCase());
+  var cached = cacheGetChunked_(cacheKey);
+  if (cached) return jsonRes_(200, JSON.parse(cached));
+
+  var url = 'https://lrclib.net/api/get?track_name=' + encodeURIComponent(cleanTitle || title);
+  if (artist) url += '&artist_name=' + encodeURIComponent(artist);
+  if (duration > 0) url += '&duration=' + encodeURIComponent(String(Math.round(duration)));
+  var best = null;
+  var r1 = UrlFetchApp.fetch(url, { method: 'get', headers: { 'User-Agent': 'kaito-music/1.0' }, muteHttpExceptions: true });
+  if (r1.getResponseCode() === 200) best = JSON.parse(r1.getContentText('UTF-8'));
+  if (!best || (!best.syncedLyrics && !best.plainLyrics)) {
+    var sq = (cleanTitle || title) + (artist ? ' ' + artist : '');
+    var r2 = UrlFetchApp.fetch('https://lrclib.net/api/search?q=' + encodeURIComponent(sq), {
+      method: 'get', headers: { 'User-Agent': 'kaito-music/1.0' }, muteHttpExceptions: true
+    });
+    if (r2.getResponseCode() === 200) {
+      var list = JSON.parse(r2.getContentText('UTF-8'));
+      if (Array.isArray(list) && list.length > 0) {
+        for (var i = 0; i < list.length; i++) {
+          if (list[i] && list[i].syncedLyrics) { best = list[i]; break; }
+        }
+        if (!best) {
+          for (var j = 0; j < list.length; j++) {
+            if (list[j] && list[j].plainLyrics) { best = list[j]; break; }
+          }
+        }
+        if (!best) best = list[0];
+      }
+    }
+  }
+  var outObj = {
+    ok: true,
+    syncedLyrics: String((best && best.syncedLyrics) || ''),
+    plainLyrics: String((best && best.plainLyrics) || ''),
+    trackName: String((best && best.trackName) || title),
+    artistName: String((best && best.artistName) || artist)
+  };
+  cachePutChunked_(cacheKey, JSON.stringify(outObj), 21600);
+  return jsonRes_(200, outObj);
+}
+
 /* ---------- Main Router (called by google.script.run) ---------- */
 
 function apiRequest(reqUrl, method, headers, body) {
@@ -1368,6 +1657,21 @@ function apiRequest(reqUrl, method, headers, body) {
     }
     if (pathname === '/api/iptv/hls') {
       return handleIptvHls_(query, headers || {});
+    }
+    if (pathname === '/api/gmusic/search') {
+      return handleGmusicSearch_(query);
+    }
+    if (pathname === '/api/gmusic/suggestions') {
+      return handleGmusicSuggestions_(query);
+    }
+    if (pathname === '/api/gmusic/related') {
+      return handleGmusicRelated_(query);
+    }
+    if (pathname === '/api/gmusic/charts') {
+      return handleGmusicCharts_(query);
+    }
+    if (pathname === '/api/gmusic/lyrics') {
+      return handleGmusicLyrics_(query);
     }
     if (pathname === '/api/nico/search' || pathname === '/api/search' || pathname === '/api/recommend') {
       return handleNicoSearch_(query);

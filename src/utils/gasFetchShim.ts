@@ -36,6 +36,7 @@ const CORS_IMAGE_HOSTS = new Set([
   'i.imgur.com',
   'upload.wikimedia.org',
   'raw.githubusercontent.com',
+  'is1-ssl.mzstatic.com',
 ]);
 
 function toSameOriginApiPath(input: RequestInfo | URL): string | null {
@@ -172,6 +173,11 @@ if (IS_GAS_RUNTIME && typeof window !== 'undefined' && typeof window.fetch === '
     if (pathname === '/api/nico/live' || pathname === '/api/nico/live/search') {
       return { ttlMs: 60_000, persist: false };
     }
+    if (pathname === '/api/gmusic/charts') return { ttlMs: 60 * 60_000, persist: true };
+    if (pathname === '/api/gmusic/lyrics') return { ttlMs: 24 * 60 * 60_000, persist: true };
+    if (pathname === '/api/gmusic/search') return { ttlMs: 10 * 60_000, persist: false };
+    if (pathname === '/api/gmusic/related') return { ttlMs: 15 * 60_000, persist: false };
+    if (pathname === '/api/gmusic/suggestions') return { ttlMs: 10 * 60_000, persist: false };
     return null;
   }
 
@@ -535,6 +541,94 @@ if (IS_GAS_RUNTIME && typeof window !== 'undefined' && typeof window.fetch === '
           const country = (params.get('country') || 'japan').trim().toLowerCase();
           const directChannels = await tryBrowserDirectIptvChannels(country);
           if (directChannels) return directChannels;
+        }
+
+        // 3) Browser-direct iTunes RSS JP/US charts (CORS enabled, 0 UrlFetchApp calls)
+        if (pathname === '/api/gmusic/charts') {
+          try {
+            const country = (params.get('country') || 'jp').toLowerCase() === 'us' ? 'us' : 'jp';
+            const resp = await nativeFetch(`https://itunes.apple.com/${country}/rss/topsongs/limit=30/json`, {
+              method: 'GET',
+              mode: 'cors',
+              credentials: 'omit',
+            });
+            if (resp.ok) {
+              const data = await resp.json();
+              const entries: any[] = Array.isArray(data?.feed?.entry) ? data.feed.entry : [];
+              const items = entries.map((e, idx) => {
+                const imgs = Array.isArray(e?.['im:image']) ? e['im:image'] : [];
+                const rawArt = String(imgs[imgs.length - 1]?.label || imgs[0]?.label || '');
+                return {
+                  rank: idx + 1,
+                  chartId: String(e?.id?.attributes?.['im:id'] || idx),
+                  title: String(e?.['im:name']?.label || ''),
+                  artist: String(e?.['im:artist']?.label || ''),
+                  album: String(e?.['im:collection']?.['im:name']?.label || ''),
+                  genre: String(e?.category?.attributes?.label || ''),
+                  thumbnail: rawArt.replace(/\/\d+x\d+bb\./, '/400x400bb.'),
+                };
+              });
+              return {
+                status: 200,
+                contentType: 'application/json; charset=utf-8',
+                body: JSON.stringify({ ok: true, items }),
+              };
+            }
+          } catch {}
+        }
+
+        // 4) Browser-direct LRCLIB synced lyrics (CORS enabled, 0 UrlFetchApp calls)
+        if (pathname === '/api/gmusic/lyrics') {
+          try {
+            const title = (params.get('title') || '').trim();
+            const artist = (params.get('artist') || '').trim();
+            const duration = Number(params.get('duration') || 0);
+            if (!title) {
+              return {
+                status: 200,
+                contentType: 'application/json; charset=utf-8',
+                body: JSON.stringify({ ok: true, syncedLyrics: '', plainLyrics: '' }),
+              };
+            }
+            const cleanTitle = title
+              .replace(/\s*[\(\[【（](?:official|mv|music video|lyric|audio|feat\.?|ft\.?|cover|live|ver\.?)[^)\]}】）]*[\)\]】）]/gi, '')
+              .trim();
+            const qs = new URLSearchParams({ track_name: cleanTitle || title });
+            if (artist) qs.set('artist_name', artist);
+            if (duration > 0) qs.set('duration', String(Math.round(duration)));
+            let best: any = null;
+            const r1 = await nativeFetch(`https://lrclib.net/api/get?${qs.toString()}`, {
+              method: 'GET',
+              mode: 'cors',
+              credentials: 'omit',
+            });
+            if (r1.ok) best = await r1.json();
+            if (!best || (!best.syncedLyrics && !best.plainLyrics)) {
+              const sq = [cleanTitle || title, artist].filter(Boolean).join(' ');
+              const r2 = await nativeFetch(`https://lrclib.net/api/search?q=${encodeURIComponent(sq)}`, {
+                method: 'GET',
+                mode: 'cors',
+                credentials: 'omit',
+              });
+              if (r2.ok) {
+                const list: any[] = await r2.json();
+                if (Array.isArray(list) && list.length > 0) {
+                  best = list.find((x) => x?.syncedLyrics) || list.find((x) => x?.plainLyrics) || list[0];
+                }
+              }
+            }
+            return {
+              status: 200,
+              contentType: 'application/json; charset=utf-8',
+              body: JSON.stringify({
+                ok: true,
+                syncedLyrics: String(best?.syncedLyrics || ''),
+                plainLyrics: String(best?.plainLyrics || ''),
+                trackName: String(best?.trackName || title),
+                artistName: String(best?.artistName || artist),
+              }),
+            };
+          } catch {}
         }
       }
 
