@@ -3,11 +3,19 @@ import http from 'http';
 import path from 'path';
 import { createApiApp } from './api-app.js';
 import { createApp as mountGmusicApp } from './gmusic-server.js';
+import { registerAbemaRoutes } from './abema-server.js';
 
 async function startServer() {
   const app = createApiApp();
   const server = http.createServer(app);
   const PORT = Number(process.env.PORT || 3000);
+
+  // Mount the full original kaito-abema (na8526130-cell/ABEMA) backend under /api/abema/*
+  try {
+    registerAbemaRoutes(app);
+  } catch (err) {
+    console.error('[Server] Failed to mount kaito-abema backend:', err);
+  }
 
   // Mount the full original kaito-music (na8526130-cell/g) backend & WebSocket server
   try {

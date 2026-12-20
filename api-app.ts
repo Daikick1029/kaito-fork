@@ -594,7 +594,8 @@ export function createApiApp(): express.Express {
       action === 'site-settings' ||
       action === 'stats' ||
       action === 'shared-offline' ||
-      action === 'track-offsets'
+      action === 'track-offsets' ||
+      action === 'abema'
     ) {
       return next();
     }

@@ -1697,8 +1697,8 @@ const Base64Img: React.FC<{
 };
 
 interface KaitoTubeAppProps {
-  activeApp: 'kaito-tube' | 'kaito-nico' | 'iptv' | 'kaito-music';
-  onSwitchApp: (app: 'kaito-tube' | 'kaito-nico' | 'iptv' | 'kaito-music') => void;
+  activeApp: 'kaito-tube' | 'kaito-nico' | 'iptv' | 'kaito-music' | 'kaito-abema';
+  onSwitchApp: (app: 'kaito-tube' | 'kaito-nico' | 'iptv' | 'kaito-music' | 'kaito-abema') => void;
 }
 
 export default function App({ activeApp, onSwitchApp }: KaitoTubeAppProps) {
@@ -4256,13 +4256,14 @@ export default function App({ activeApp, onSwitchApp }: KaitoTubeAppProps) {
             <select
               aria-label="サービス切り替え"
               value={activeApp}
-              onChange={(e) => onSwitchApp(e.target.value as 'kaito-tube' | 'kaito-nico' | 'iptv' | 'kaito-music')}
+              onChange={(e) => onSwitchApp(e.target.value as 'kaito-tube' | 'kaito-nico' | 'iptv' | 'kaito-music' | 'kaito-abema')}
               className="h-9 px-2.5 rounded-lg bg-[#18202c] hover:bg-[#273245] border border-white/[0.12] text-xs sm:text-[13px] font-bold text-[#f1f5f9] outline-none cursor-pointer shrink-0 transition-colors"
             >
               <option value="kaito-tube" className="bg-[#18202c]">海斗tube</option>
               <option value="kaito-nico" className="bg-[#18202c]">kaito-nico</option>
               <option value="iptv" className="bg-[#18202c]">IPTV</option>
               <option value="kaito-music" className="bg-[#18202c]">kaito-music</option>
+              <option value="kaito-abema" className="bg-[#18202c]">kaito-abema</option>
             </select>
 
             <form

@@ -1,7 +1,9 @@
 import { createApiApp } from '../api-app.js';
 import { createApp as mountGmusicApp } from '../gmusic-server.js';
+import { registerAbemaRoutes } from '../abema-server.js';
 
 const app = createApiApp();
+registerAbemaRoutes(app);
 let initPromise: Promise<void> | null = null;
 
 function ensureGmusicMounted() {

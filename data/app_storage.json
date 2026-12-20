@@ -1,5 +1,5 @@
 {
-  "totalAccessCount": 157,
+  "totalAccessCount": 158,
   "accounts": [
     {
       "id": "usr_1793521133121_m6do1",
@@ -521,22 +521,22 @@
       "10": 7,
       "11": 27,
       "12": 2,
-      "13": 3,
+      "13": 4,
       "21": 5,
       "22": 2
     },
     "clientDevices": {
-      "desktop": 2,
+      "desktop": 3,
       "mobile": 131,
       "tablet": 0
     },
     "clientBrowsers": {
       "Safari": 131,
-      "Other": 2
+      "Other": 3
     },
     "clientOS": {
       "macOS": 131,
-      "Other": 2
+      "Other": 3
     },
     "lyricsStats": {
       "views": 16,

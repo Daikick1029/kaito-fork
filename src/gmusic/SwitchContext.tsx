@@ -26,6 +26,7 @@ export const GmusicServiceSelect: React.FC<{ compact?: boolean }> = ({ compact }
       <option value="kaito-nico" className="bg-neutral-900">kaito-nico</option>
       <option value="iptv" className="bg-neutral-900">IPTV</option>
       <option value="kaito-music" className="bg-neutral-900">kaito-music</option>
+      <option value="kaito-abema" className="bg-neutral-900">kaito-abema</option>
     </select>
   );
 };
