@@ -1,3 +1,5 @@
+import { buildOpaqueStreamUrl } from './urlToken';
+
 export type RelayMode = 'builtin' | 'worker' | 'direct';
 
 export interface WorkerConfig {
@@ -6,9 +8,15 @@ export interface WorkerConfig {
   baseUrl: string;
 }
 
-export const WORKER_CONFIG_KEY = 'abema_stream_relay_config_v3';
+export const WORKER_CONFIG_KEY = 'abema_stream_relay_config_v4';
 export const BUILTIN_RELAY_TARGET = 'builtin';
 export const DEFAULT_WORKER_URL = 'https://abema.i21018775.workers.dev';
+
+export function isGasEnvironment(): boolean {
+  if (typeof window === 'undefined') return false;
+  const w = window as unknown as { google?: { script?: { run?: unknown } } };
+  return Boolean(w.google && w.google.script && w.google.script.run);
+}
 
 export function normalizeWorkerBaseUrl(raw: string): string | null {
   const trimmed = raw.trim();
@@ -33,7 +41,7 @@ export function loadWorkerConfig(): WorkerConfig {
   try {
     const raw = window.localStorage.getItem(WORKER_CONFIG_KEY);
     if (!raw) {
-      return { mode: 'worker', enabled: true, baseUrl: DEFAULT_WORKER_URL };
+      return { mode: 'builtin', enabled: true, baseUrl: DEFAULT_WORKER_URL };
     }
     const parsed = JSON.parse(raw) as Partial<WorkerConfig>;
     const normalized =
@@ -46,7 +54,7 @@ export function loadWorkerConfig(): WorkerConfig {
     }
     return { mode: 'builtin', enabled: true, baseUrl: normalized || DEFAULT_WORKER_URL };
   } catch {
-    return { mode: 'worker', enabled: true, baseUrl: DEFAULT_WORKER_URL };
+    return { mode: 'builtin', enabled: true, baseUrl: DEFAULT_WORKER_URL };
   }
 }
 
@@ -72,9 +80,11 @@ export function getRelayLabel(relayTarget?: string): string {
   if (
     relayTarget === BUILTIN_RELAY_TARGET ||
     relayTarget === '/api/stream/proxy' ||
-    relayTarget === '/api/abema/stream/proxy'
+    relayTarget === '/api/s' ||
+    relayTarget === '/api/abema/stream/proxy' ||
+    relayTarget === '/api/abema/s'
   ) {
-    return '内蔵中継';
+    return isGasEnvironment() ? 'GAS中継' : '内蔵中継';
   }
   return 'Worker中継';
 }
@@ -84,9 +94,11 @@ export function buildWorkerProxyUrl(targetUrl: string, relayTarget?: string): st
   if (
     relayTarget === BUILTIN_RELAY_TARGET ||
     relayTarget === '/api/stream/proxy' ||
-    relayTarget === '/api/abema/stream/proxy'
+    relayTarget === '/api/s' ||
+    relayTarget === '/api/abema/stream/proxy' ||
+    relayTarget === '/api/abema/s'
   ) {
-    return `/api/abema/stream/proxy?url=${encodeURIComponent(targetUrl)}`;
+    return buildOpaqueStreamUrl(targetUrl);
   }
   const normalized = normalizeWorkerBaseUrl(relayTarget);
   if (!normalized) return targetUrl;
